@@ -43,6 +43,6 @@ instance Monad Option where
   (Some a) >>= f = f a
 
 instance Traversable Option where
-  traverse :: Applicative f => (a -> f b) -> Option a -> f (Option b)
-  traverse _ None = pure None
-  traverse f (Some x) = Some <$> f x
+  sequenceA :: Applicative f => Option (f a) -> f (Option a)
+  sequenceA None = pure None
+  sequenceA (Some x) = Some <$> x
