@@ -22,3 +22,27 @@ instance Foldable Option where
   foldMap :: Monoid m => (a -> m) -> Option a -> m
   foldMap _ None = mempty
   foldMap f (Some a) = f a
+
+instance Functor Option where
+  fmap :: (a -> b) -> Option a -> Option b
+  fmap _ None = None
+  fmap f (Some a) = Some (f a)
+
+instance Applicative Option where
+  pure :: a -> Option a
+  pure = Some
+  
+  (<*>) :: Option (a -> b) -> Option a -> Option b
+  None <*> _ = None
+  _ <*> None = None
+  Some f <*> Some a = Some (f a)
+
+instance Monad Option where
+  (>>=) :: Option a -> (a -> Option b) -> Option b
+  None >>= _ = None
+  (Some a) >>= f = f a
+
+instance Traversable Option where
+  traverse :: Applicative f => (a -> f b) -> Option a -> f (Option b)
+  traverse _ None = pure None
+  traverse f (Some x) = Some <$> f x
