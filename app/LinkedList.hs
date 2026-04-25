@@ -1,7 +1,7 @@
 module LinkedList where
+
 import GHC.Exts (IsList(..), Item)
-import Control.Applicative (Alternative)
-import GHC.Base (Alternative(..))
+import Control.Applicative (Alternative(..))
 
 data LinkedList a 
     = ListNode a (LinkedList a)
@@ -45,6 +45,11 @@ instance Foldable LinkedList where
   foldMap :: Monoid m => (a -> m) -> LinkedList a -> m
   foldMap _ ListEnd = mempty
   foldMap f (ListNode x xs) = f x <> foldMap f xs
+
+instance Traversable LinkedList where
+  traverse :: Applicative f => (a -> f b) -> LinkedList a -> f (LinkedList b)
+  traverse _ ListEnd = pure ListEnd
+  traverse f (ListNode x xs) = ListNode <$> f x <*> traverse f xs
 
 instance Alternative LinkedList where
   empty :: LinkedList a
