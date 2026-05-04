@@ -60,7 +60,8 @@ executable data-structures
     -- Modules included in this executable, other than Main.
     other-modules: 
         LinkedList,
-        Option
+        Option,
+        Result
 
     default-extensions:
         InstanceSigs,
